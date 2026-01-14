@@ -2,7 +2,7 @@ package crc
 
 import (
     "fmt"
-    //"log"
+    "log"
 )
 
 type CRC struct {
@@ -51,6 +51,7 @@ func NewTable(poly uint16) (table Table) {
 
 func Checksum(init uint16, data []byte, table Table) (crc uint16) {
 	crc = init
+    log.Printf("datalength=%d", len(data))
     if len(data) == 8 {
         //direct from a transmitter
 	    for _, v := range data {
@@ -63,7 +64,7 @@ func Checksum(init uint16, data []byte, table Table) (crc uint16) {
 	    for _, v := range repeaterdata {
 		    crc = crc<<8 ^ table[crc>>8^uint16(v)]
 	    }
-        //log.Printf("data length %d trying to repeater-style checksum %d", len(repeaterdata), crc)
+        log.Printf("data length %d trying to repeater-style checksum %d", len(repeaterdata), crc)
     }
 	return
 }
