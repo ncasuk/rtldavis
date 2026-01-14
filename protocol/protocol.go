@@ -46,7 +46,7 @@ func NewPacketConfig(symbolLength int) (cfg dsp.PacketConfig) {
 		19200,
 		14,
 		16,
-		80,
+	    100,
 		"1100101110001001",
 	)
 }

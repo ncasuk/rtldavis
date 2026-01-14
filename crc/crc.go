@@ -1,6 +1,9 @@
 package crc
 
-import "fmt"
+import (
+    "fmt"
+    //"log"
+)
 
 type CRC struct {
 	Name    string
@@ -48,8 +51,19 @@ func NewTable(poly uint16) (table Table) {
 
 func Checksum(init uint16, data []byte, table Table) (crc uint16) {
 	crc = init
-	for _, v := range data {
-		crc = crc<<8 ^ table[crc>>8^uint16(v)]
-	}
+    if len(data) == 8 {
+        //direct from a transmitter
+	    for _, v := range data {
+		    crc = crc<<8 ^ table[crc>>8^uint16(v)]
+	    }
+    } else {
+        var repeaterdata []byte
+        //assume a repeater
+        repeaterdata = append(data[0:6], append(data[8:10], data[6:8]...)...)
+	    for _, v := range repeaterdata {
+		    crc = crc<<8 ^ table[crc>>8^uint16(v)]
+	    }
+        //log.Printf("data length %d trying to repeater-style checksum %d", len(repeaterdata), crc)
+    }
 	return
 }
